@@ -51,3 +51,76 @@
         name: "{{ system_locale }}"
         state: present
       tags: [locale]
+
+    # 5.2 Packages
+    - name: Upgrade the system (apt, safe)
+      become: true
+      ansible.builtin.apt:
+        upgrade: safe
+      tags: [packages]
+
+    - name: Install the base packages
+      become: true
+      ansible.builtin.apt:
+        name: "{{ base_packages }}"
+        state: present
+      tags: [packages]
+
+    - name: Remove unwanted packages
+      become: true
+      ansible.builtin.apt:
+        name: "{{ removed_packages }}"
+        state: absent
+      tags: [packages]
+
+    - name: Enable and start unattended-upgrades
+      become: true
+      ansible.builtin.service:
+        name: unattended-upgrades
+        state: started
+        enabled: true
+      tags: [packages, services]
+
+    # Shell and git
+    - name: Create the development directories
+      ansible.builtin.file:
+        path: "{{ local_home }}/{{ item }}"
+        state: directory
+        mode: "0755"
+      loop: "{{ dev_dirs }}"
+      tags: [dotfiles]
+
+    - name: Deploy the shell aliases
+      ansible.builtin.template:
+        src: bash_aliases.j2
+        dest: "{{ local_home }}/.bash_aliases"
+        mode: "0644"
+      tags: [dotfiles]
+
+    # Ubuntu's ~/.bashrc already loads ~/.bash_aliases; Kali uses zsh by default, so load them there too.
+    - name: Check for ~/.zshrc
+      ansible.builtin.stat:
+        path: "{{ local_home }}/.zshrc"
+      register: zshrc
+      tags: [dotfiles]
+
+    - name: Load ~/.bash_aliases from ~/.zshrc
+      ansible.builtin.lineinfile:
+        path: "{{ local_home }}/.zshrc"
+        line: "[ -f ~/.bash_aliases ] && . ~/.bash_aliases"
+      when: zshrc.stat.exists
+      tags: [dotfiles]
+
+    - name: Set the git user name
+      community.general.git_config:
+        name: user.name
+        value: "{{ git_user_name }}"
+        scope: global
+      tags: [dotfiles]
+
+    - name: Set the git user email
+      community.general.git_config:
+        name: user.email
+        value: "{{ git_user_email }}"
+        scope: global
+      tags: [dotfiles]

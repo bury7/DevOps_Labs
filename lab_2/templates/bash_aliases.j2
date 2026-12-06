@@ -1,0 +1,4 @@
+# {{ ansible_managed }}
+{% for alias in shell_aliases %}
+alias {{ alias.name }}='{{ alias.command }}'
+{% endfor %}
