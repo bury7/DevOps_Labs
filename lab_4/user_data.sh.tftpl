@@ -1,0 +1,31 @@
+#!/bin/bash
+set -euxo pipefail
+
+dnf install -y nginx
+
+TOKEN=$(curl -sS -X PUT "http://169.254.169.254/latest/api/token" \
+  -H "X-aws-ec2-metadata-token-ttl-seconds: 300")
+
+meta() {
+  curl -sS -H "X-aws-ec2-metadata-token: $TOKEN" \
+    "http://169.254.169.254/latest/meta-data/$1"
+}
+
+INSTANCE_ID=$(meta instance-id)
+AZ=$(meta placement/availability-zone)
+
+rm -f /usr/share/nginx/html/index.html
+cat > /usr/share/nginx/html/index.html <<HTML
+<!doctype html>
+<html lang="uk">
+<head><meta charset="utf-8"><title>Terraform lab</title></head>
+<body>
+  <h1>Сервер розгорнуто за допомогою Terraform</h1>
+  <p>Студент: ${student_id}</p>
+  <p>Instance ID: $INSTANCE_ID</p>
+  <p>Availability Zone: $AZ</p>
+</body>
+</html>
+HTML
+
+systemctl enable --now nginx
