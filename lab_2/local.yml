@@ -124,3 +124,31 @@
         value: "{{ git_user_email }}"
         scope: global
       tags: [dotfiles]
+
+    # 5.3 SSH key
+    - name: Create ~/.ssh
+      ansible.builtin.file:
+        path: "{{ local_home }}/.ssh"
+        state: directory
+        mode: "0700"
+      tags: [ssh]
+
+    - name: Generate the ed25519 key (an existing key is kept)
+      community.crypto.openssh_keypair:
+        path: "{{ local_home }}/.ssh/id_ed25519"
+        type: ed25519
+        comment: "{{ git_user_email }}"
+      register: ssh_key
+      tags: [ssh]
+
+    - name: Deploy ~/.ssh/config
+      ansible.builtin.template:
+        src: ssh_config.j2
+        dest: "{{ local_home }}/.ssh/config"
+        mode: "0600"
+      tags: [ssh]
+
+    - name: Show the public key
+      ansible.builtin.debug:
+        msg: "{{ ssh_key.public_key }}"
+      tags: [ssh]
