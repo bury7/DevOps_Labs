@@ -1,37 +1,70 @@
-# Task for Lab 3
+# Lab 3. Continuous Integration with GitHub Actions
 
-Continuous Integration with GitHub Actions.
+## Goal
 
-Tools: a typical Python project (for example, a web project), a Docker Hub account (https://hub.docker.com/), a GitHub account and, optionally, Docker for local checks.
+Learn to build a CI pipeline with GitHub Actions for a Python web project: run the tests on every push, build a Docker image and publish it on Docker Hub.
 
-1. Analyse the repository https://github.com/dandrushko/python-lab. Pay attention to the `Dockerfile` and the contents of `.github/workflows/sample-ci.yml`.
-2. Based on that repository, create for your own Python project:
-   - a `Dockerfile`;
-   - a `requirements.txt` file with the Python dependencies;
-   - a GitHub Actions workflow `.github/workflows/sample-ci.yml`.
-3. In the Docker Hub profile settings, create a personal access token ("My Profile" → Edit → "Personal Access Tokens").
-4. In the GitHub repository settings (Settings → "Secrets and Variables" → Actions), create the secrets:
-   - `DOCKERHUB_USERNAME` — your Docker Hub login;
-   - `DOCKERHUB_TOKEN` — the token from the previous step.
-5. Make a `git commit` and `git push` and check that the CI run succeeds and the built container is uploaded to Docker Hub.
-6. Optional: pull the container to the local machine and run it with `docker run -p 5000:5000 <image name>`.
+## Tasks
 
-## Solution
+1. Analyse the repository https://github.com/dandrushko/python-lab, its `Dockerfile` and `.github/workflows/sample-ci.yml`.
+2. Create for your own Python project a `Dockerfile`, a `requirements.txt` and a workflow `.github/workflows/sample-ci.yml`.
+3. Create a Docker Hub personal access token and the repository secrets `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`.
+4. Push and check that the CI run succeeds and the image is uploaded to Docker Hub.
+5. Optional: pull the image and run it with `docker run -p 5000:5000 <image name>`.
 
-This lab is done in my coursework repository, [Network_Programming_Coursework](https://github.com/bury7/Network_Programming_Coursework). Its Flask web project is the Python project the CI builds, so the files are not copied here. Instead of a `requirements.txt`, the dependencies are declared in `pyproject.toml` and pinned in `uv.lock`, and the Docker image installs them with uv.
+## Project structure
 
-| Requirement                       | File in the coursework repository                                                                                                                                                           |
-|-----------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `Dockerfile`                      | [Dockerfile](https://github.com/bury7/Network_Programming_Coursework/blob/main/Dockerfile)                                                                                                  |
-| Python dependencies               | [pyproject.toml](https://github.com/bury7/Network_Programming_Coursework/blob/main/pyproject.toml) and [uv.lock](https://github.com/bury7/Network_Programming_Coursework/blob/main/uv.lock) |
-| `.github/workflows/sample-ci.yml` | [sample-ci.yml](https://github.com/bury7/Network_Programming_Coursework/blob/main/.github/workflows/sample-ci.yml)                                                                          |
-| CI runs                           | [Actions tab](https://github.com/bury7/Network_Programming_Coursework/actions)                                                                                                              |
+| File | Purpose |
+|---|---|
+| [app.py](app.py) | Flask service: `/` (endpoint list), `/health` (status), `/info` (host name, Python version, process id, uptime) |
+| [tests/test_app.py](tests/test_app.py) | pytest tests for every endpoint |
+| [requirements.txt](requirements.txt) | Application dependencies: Flask, gunicorn |
+| [requirements-dev.txt](requirements-dev.txt) | Plus pytest for the tests |
+| [Dockerfile](Dockerfile) | `python:3.12-slim`, dependencies layer before the code, gunicorn on port 5000, non-root user |
+| [.dockerignore](.dockerignore) | Keeps tests and caches out of the image |
+| [../.github/workflows/sample-ci.yml](../.github/workflows/sample-ci.yml) | The CI pipeline (GitHub reads workflows only from the repository root) |
 
-The repository has the `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` secrets. Every push to `main` runs the tests, builds the image and pushes it to Docker Hub as [`bury7/network-programming-coursework`](https://hub.docker.com/r/bury7/network-programming-coursework) with the `latest` and commit SHA tags.
+## Progress
 
-To run the published image (the app needs a user, so pass one in):
+### Task 1. Reference repository
+
+The reference `Dockerfile` copies `requirements.txt` first and installs the dependencies, then copies the code, so the dependency layer is cached between builds. Its workflow has a test job and a job that logs in to Docker Hub with secrets and runs `docker/build-push-action`. The same structure is used here.
+
+### Task 2. Dockerfile, requirements and workflow
+
+The workflow `sample-ci.yml`:
+
+- runs on a push to `main`, on pull requests and manually (`workflow_dispatch`), only when `lab_3/` or the workflow changes;
+- job `test`: checkout, Python 3.12 with pip cache, install `requirements-dev.txt`, `pytest`;
+- job `build-and-push` (only after `test` succeeds): Docker Hub login, Buildx, build from `lab_3/` and push as `<DOCKERHUB_USERNAME>/devops-lab-3` with the tags `latest` and the commit SHA. On pull requests the image is only built.
+
+Local check:
 
 ```bash
-docker run -p 5000:5000 -e ADMIN_USERNAME=admin -e ADMIN_PASSWORD=password bury7/network-programming-coursework
-curl -u admin:password http://127.0.0.1:5000/
+cd lab_3
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements-dev.txt
+pytest                        # 4 passed
+docker build -t devops-lab-3 .
+docker run -p 5000:5000 devops-lab-3
+curl http://127.0.0.1:5000/health   # {"status":"ok"}
 ```
+
+### Task 3. Secrets
+
+A Docker Hub access token with Read & Write access is created in Account settings → Personal access tokens. In the GitHub repository, Settings → Secrets and variables → Actions gets two secrets: `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`. No password is stored in the YAML.
+
+### Task 4. CI run
+
+After `git push` the Actions tab shows the run: `test` and then `build-and-push` are green, and the image `devops-lab-3` with the tags `latest` and the commit SHA appears on Docker Hub.
+
+### Task 5. Running the published image
+
+```bash
+docker run -p 5000:5000 <DOCKERHUB_USERNAME>/devops-lab-3
+curl http://127.0.0.1:5000/info
+```
+
+## Conclusions
+
+The pipeline tests every change and publishes a ready-to-run image only when the tests pass. Splitting the work into two jobs with `needs` stops a broken build before it reaches Docker Hub, secrets keep the credentials out of the code, and the dependency layer in the Dockerfile makes repeated builds fast. The container runs as a non-root user.
