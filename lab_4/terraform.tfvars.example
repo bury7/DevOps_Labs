@@ -1,4 +1,5 @@
 # Copy to terraform.tfvars (ignored by git) and edit.
 # Your public address: curl https://checkip.amazonaws.com
 student_id = "surname"
+# aws_region = "eu-north-1" # only if your account is set up in another region (default eu-central-1)
 my_ip_cidr = "203.0.113.25/32" # replace with your own address
