@@ -1,0 +1,53 @@
+---
+- name: Configure the local workstation (Ubuntu and other Debian based systems)
+  hosts: local
+  pre_tasks:
+    - name: Check that the system is Debian based
+      ansible.builtin.assert:
+        that: ansible_facts['os_family'] == 'Debian'
+        fail_msg: "This playbook uses apt and supports Ubuntu, Debian and Kali only, not {{ ansible_facts['distribution'] }}."
+      tags: always
+
+  tasks:
+    # Package metadata must be fresh before anything is installed (also on a minimal system).
+    - name: Refresh the apt cache
+      become: true
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+      tags: [always]
+
+    # 5.1 Host name, time zone, locale
+    - name: Set the host name
+      become: true
+      ansible.builtin.hostname:
+        name: "{{ workstation_hostname }}"
+      tags: [hostname]
+
+    - name: Map the host name to 127.0.1.1 in /etc/hosts
+      become: true
+      ansible.builtin.lineinfile:
+        path: /etc/hosts
+        regexp: '^127\.0\.1\.1\s'
+        line: "127.0.1.1 {{ workstation_hostname }}"
+      tags: [hostname]
+
+    - name: Install packages needed for the time zone and the locale
+      become: true
+      ansible.builtin.apt:
+        name: [locales, tzdata]
+        state: present
+      tags: [timezone, locale]
+
+    - name: Set the time zone
+      become: true
+      community.general.timezone:
+        name: "{{ timezone }}"
+      tags: [timezone]
+
+    - name: Generate the system locale
+      become: true
+      community.general.locale_gen:
+        name: "{{ system_locale }}"
+        state: present
+      tags: [locale]
