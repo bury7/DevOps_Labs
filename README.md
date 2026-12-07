@@ -39,5 +39,3 @@ cd lab_3 && pip install -r requirements-dev.txt && pytest && docker build -t dev
 # Lab 4 (needs an AWS account and credentials)
 cd lab_4 && cp terraform.tfvars.example terraform.tfvars && terraform init && terraform plan
 ```
-
-No passwords, access keys, Terraform state or personal values are stored in the repository: they are kept in files ignored by Git (`terraform.tfvars`, `host_vars/`) or in GitHub secrets.
