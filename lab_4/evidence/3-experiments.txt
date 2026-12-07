@@ -54,8 +54,8 @@ HTTP/1.1 200 OK
 # Experiment 4: the Name tag changed to manual-change in the AWS console
 $ terraform plan -out=tfplan -no-color | grep -E '^  # |"Name"|^Plan:'
   # aws_instance.web will be updated in-place
-          ~ "Name" = "manual-change" -> "tf-lab-<student_id>-web"
-          ~ "Name"      = "manual-change" -> "tf-lab-<student_id>-web"
+          ~ "Name" = "manual-change" -> "tf-lab-nizhyvenko-web"
+          ~ "Name"      = "manual-change" -> "tf-lab-nizhyvenko-web"
 Plan: 0 to add, 1 to change, 0 to destroy.
 $ terraform apply -no-color tfplan | grep '^Apply complete'
 Apply complete! Resources: 0 added, 1 changed, 0 destroyed.

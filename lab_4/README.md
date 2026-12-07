@@ -128,7 +128,7 @@ After every change `terraform plan` was run and read before `terraform apply`:
 | Change the `<h1>` heading in `user_data.sh.tftpl` | `aws_instance.web must be replaced`, `user_data # forces replacement`, `Plan: 1 to add, 0 to change, 1 to destroy` | `user_data` runs only on the first boot, so Terraform recreated the server (`user_data_replace_on_change = true`). The public IP changed and the page showed the new heading |
 | Comment out the HTTP rule in `security.tf` | `aws_vpc_security_group_ingress_rule.http will be destroyed`, `Plan: 0 to add, 0 to change, 1 to destroy` | `curl` failed with `Connection timed out`: the security group drops all inbound traffic that is not allowed |
 | Restore the HTTP rule | `Plan: 1 to add, 0 to change, 0 to destroy` | `curl` returned `HTTP/1.1 200 OK` again |
-| Change the `Name` tag to `manual-change` in the AWS console | `"Name" = "manual-change" -> "tf-lab-<student_id>-web"`, `Plan: 0 to add, 1 to change, 0 to destroy` | `plan` found the drift between the code and AWS, and `apply` restored the value from the code |
+| Change the `Name` tag to `manual-change` in the AWS console | `"Name" = "manual-change" -> "tf-lab-nizhyvenko-web"`, `Plan: 0 to add, 1 to change, 0 to destroy` | `plan` found the drift between the code and AWS, and `apply` restored the value from the code |
 
 After the experiments the code was returned to its original state.
 

@@ -23,19 +23,16 @@ The playbook is written for Debian-based systems (Ubuntu, Debian, Kali Linux) an
 | [inventory.ini](inventory.ini) | Group `local` with `localhost ansible_connection=local` |
 | [requirements.yml](requirements.yml) | Collections `community.general`, `community.crypto`, `ansible.posix` |
 | [group_vars/local.yml](group_vars/local.yml) | All variables: name, host name, time zone, locale, packages, aliases, git user, nginx port and root |
-| `host_vars/localhost.yml` | Personal values (name, host name, git user); ignored by Git through [.gitignore](.gitignore) |
+| `host_vars/localhost.yml` | Optional private overrides, for example a real git email; ignored by Git through [.gitignore](.gitignore) |
 | [local.yml](local.yml) | The playbook |
 | [templates/](templates) | `bash_aliases.j2`, `ssh_config.j2`, `nginx_dev.conf.j2`, `index.html.j2` |
 | [evidence/](evidence) | Outputs for the report: `ansible --version`, `ansible-inventory --graph`, `PLAY RECAP` of both runs, the system state before and after, the start page |
 
-`group_vars/local.yml` keeps placeholders for the personal values. The real ones are put in `host_vars/localhost.yml`, which Ansible applies on top of `group_vars` and Git ignores:
+The student's name, group and host name are set in `group_vars/local.yml`. Values that should not be published, such as a real git email, can be put in `host_vars/localhost.yml`: Ansible applies it on top of `group_vars`, and Git ignores it.
 
 ```yaml
 ---
-student_name: "Surname Name, Group"
-workstation_hostname: ws-surname
-git_user_name: "Name Surname"
-git_user_email: "student@example.com"
+git_user_email: "name@example.com"
 ```
 
 ## Progress

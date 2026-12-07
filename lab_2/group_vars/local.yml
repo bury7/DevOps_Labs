@@ -1,9 +1,9 @@
 ---
-# Placeholders: the real personal values go to host_vars/localhost.yml, which Git ignores.
-student_name: "Surname Name, Group"
+# Values can be overridden in host_vars/localhost.yml, which Git ignores (for example, a real git email).
+student_name: "Artem Nizhyvenko, IST-23-1"
 local_user: "{{ lookup('env', 'USER') }}"
 local_home: "{{ lookup('env', 'HOME') }}"
-workstation_hostname: ws-surname
+workstation_hostname: ws-nizhyvenko
 timezone: Europe/Kyiv
 system_locale: uk_UA.UTF-8
 
@@ -34,7 +34,7 @@ shell_aliases:
   - { name: gs, command: "git status" }
   - { name: update, command: "sudo apt update && sudo apt upgrade" }
 
-git_user_name: "Name Surname"
+git_user_name: "Artem Nizhyvenko"
 git_user_email: "student@example.com"
 
 nginx_dev_port: 8080
