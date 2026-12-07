@@ -88,7 +88,7 @@ lab_1/system_info.sh
 ```
 
 ```text
-Hostname: ws-nizhyvenko
+Hostname: kali
 IP addresses (without loopback):
   eth0         inet   10.0.2.15/24
   eth0         inet6  fd17:625c:f037:2:79f0:8901:ac8e:ff29/64
@@ -98,7 +98,7 @@ IP addresses (without loopback):
   docker0      inet   172.17.0.1/16
   ...
 Kernel:   7.2.15+kali-amd64
-Uptime:   up 1 hour, 19 minutes (since 2026-12-07 10:01:00)
+Uptime:   up 1 hour, 23 minutes (since 2026-12-07 10:01:00)
 User:     kali
 ```
 
