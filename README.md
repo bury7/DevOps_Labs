@@ -15,7 +15,7 @@ Each lab folder has its own README with the goal, the tasks, the project structu
 
 ```text
 .
-├── .github/workflows/sample-ci.yml   # CI pipeline of Lab 3
+├── .github/workflows/ci.yaml         # CI pipeline of Lab 3
 ├── lab_1/                            # bash scripts
 ├── lab_2/                            # Ansible project
 ├── lab_3/                            # Flask service, Dockerfile, tests

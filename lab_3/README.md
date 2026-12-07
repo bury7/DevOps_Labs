@@ -9,7 +9,7 @@ Learn to build a CI pipeline with GitHub Actions for a Python web project: run t
 ## Tasks
 
 1. Analyse the repository https://github.com/dandrushko/python-lab, its `Dockerfile` and `.github/workflows/sample-ci.yml`.
-2. Create for your own Python project a `Dockerfile`, a `requirements.txt` and a workflow `.github/workflows/sample-ci.yml`.
+2. Create for your own Python project a `Dockerfile`, a `requirements.txt` and a GitHub Actions workflow (in this repository: `.github/workflows/ci.yaml`).
 3. Create a Docker Hub personal access token and the repository secrets `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`.
 4. Push and check that the CI run succeeds and the image is uploaded to Docker Hub.
 5. Optional: pull the image and run it with `docker run -p 5000:5000 <image name>`.
@@ -24,7 +24,7 @@ Learn to build a CI pipeline with GitHub Actions for a Python web project: run t
 | [requirements-dev.txt](requirements-dev.txt) | Plus pytest for the tests |
 | [Dockerfile](Dockerfile) | `python:3.12-slim`, dependencies layer before the code, gunicorn on port 5000, non-root user |
 | [.dockerignore](.dockerignore) | Keeps tests and caches out of the image |
-| [../.github/workflows/sample-ci.yml](../.github/workflows/sample-ci.yml) | The CI pipeline (GitHub reads workflows only from the repository root) |
+| [../.github/workflows/ci.yaml](../.github/workflows/ci.yaml) | The CI pipeline (GitHub reads workflows only from the repository root) |
 
 ## Progress
 
@@ -34,7 +34,7 @@ The reference `Dockerfile` copies `requirements.txt` first and installs the depe
 
 ### Task 2. Dockerfile, requirements and workflow
 
-The workflow `sample-ci.yml`:
+The workflow `ci.yaml`:
 
 - runs on a push to `main`, on pull requests and manually (`workflow_dispatch`), only when `lab_3/` or the workflow changes;
 - job `test`: checkout, Python 3.12 with pip cache, install `requirements-dev.txt`, `pytest`;
