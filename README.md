@@ -1,6 +1,6 @@
 # DevOps Labs
 
-[![Lab 3 CI](https://github.com/bury7/DevOps_Labs/actions/workflows/sample-ci.yml/badge.svg)](https://github.com/bury7/DevOps_Labs/actions/workflows/sample-ci.yml) [![Docker Hub](https://img.shields.io/badge/Docker%20Hub-bury7%2Fdevops--lab--3-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/repository/docker/bury7/devops-lab-3)
+[![Lab 3 CI](https://github.com/bury7/DevOps_Labs/actions/workflows/sample-ci.yml/badge.svg)](https://github.com/bury7/DevOps_Labs/actions/workflows/sample-ci.yml) [![Lab 3 coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/bury7/DevOps_Labs/badges/lab_3.json&label=Lab%203%20coverage)](https://github.com/bury7/DevOps_Labs/actions/workflows/sample-ci.yml) [![Docker Hub](https://img.shields.io/badge/Docker%20Hub-bury7%2Fdevops--lab--3-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/repository/docker/bury7/devops-lab-3)
 
 Laboratory works for the DevOps course: automation with bash, configuration management with Ansible, continuous integration with GitHub Actions and infrastructure as code with Terraform in AWS.
 

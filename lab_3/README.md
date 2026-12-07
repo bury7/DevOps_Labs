@@ -1,6 +1,6 @@
 # Lab 3. Continuous Integration with GitHub Actions
 
-[![Lab 3 CI](https://github.com/bury7/DevOps_Labs/actions/workflows/sample-ci.yml/badge.svg)](https://github.com/bury7/DevOps_Labs/actions/workflows/sample-ci.yml) [![Docker Hub](https://img.shields.io/badge/Docker%20Hub-bury7%2Fdevops--lab--3-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/repository/docker/bury7/devops-lab-3)
+[![Lab 3 CI](https://github.com/bury7/DevOps_Labs/actions/workflows/sample-ci.yml/badge.svg)](https://github.com/bury7/DevOps_Labs/actions/workflows/sample-ci.yml) [![Lab 3 coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/bury7/DevOps_Labs/badges/lab_3.json&label=Lab%203%20coverage)](https://github.com/bury7/DevOps_Labs/actions/workflows/sample-ci.yml) [![Docker Hub](https://img.shields.io/badge/Docker%20Hub-bury7%2Fdevops--lab--3-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/repository/docker/bury7/devops-lab-3)
 
 A small Flask service with a CI pipeline that tests every change and publishes a Docker image to Docker Hub.
 
@@ -23,7 +23,7 @@ Learn to build a CI pipeline with GitHub Actions for a Python web project: run t
 | [app.py](app.py) | Flask service: `/` (endpoint list), `/health` (status), `/info` (host name, Python version, process id, uptime) |
 | [tests/test_app.py](tests/test_app.py) | pytest tests for every endpoint |
 | [requirements.txt](requirements.txt) | Application dependencies: Flask, gunicorn |
-| [requirements-dev.txt](requirements-dev.txt) | Plus pytest for the tests |
+| [requirements-dev.txt](requirements-dev.txt) | Plus pytest and pytest-cov for the tests |
 | [Dockerfile](Dockerfile) | `python:3.12-slim`, dependencies layer before the code, gunicorn on port 5000, non-root user |
 | [.dockerignore](.dockerignore) | Keeps tests and caches out of the image |
 | [evidence/ci-run.txt](evidence/ci-run.txt) | The successful GitHub Actions run and the pushed image tags |
@@ -41,7 +41,8 @@ The reference `Dockerfile` copies `requirements.txt` first and installs the depe
 The workflow `sample-ci.yml`:
 
 - runs on a push to `main`, on pull requests and manually (`workflow_dispatch`), only when `lab_3/` or the workflow changes;
-- job `test`: checkout, Python 3.12 with pip cache, install `requirements-dev.txt`, `pytest`;
+- job `test`: checkout, Python 3.12 with pip cache, install `requirements-dev.txt`, `pytest` with coverage; on pull requests [pytest-coverage-comment](https://github.com/marketplace/actions/pytest-coverage-comment) posts the coverage table as a comment;
+- job `badge` (only on `main`): writes the coverage as shields.io JSON to the `badges` branch for the README badge;
 - job `build-and-push` (only after `test` succeeds): Docker Hub login, Buildx, build from `lab_3/` and push as `<DOCKERHUB_USERNAME>/devops-lab-3` with the tags `latest` and the commit SHA. On pull requests the image is only built.
 
 Local check:

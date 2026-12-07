@@ -19,6 +19,12 @@ defaults:
 jobs:
   test:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write # coverage comment on pull requests
+    outputs:
+      coverage: ${{ steps.coverage.outputs.coverage }}
+      color: ${{ steps.coverage.outputs.color }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -36,7 +42,39 @@ jobs:
         run: python -m pip install -r requirements-dev.txt
 
       - name: Run tests
-        run: python -m pytest
+        run: python -m pytest --cov=app --cov-report=term-missing --junitxml=junit.xml | tee coverage.txt
+
+      - name: Coverage comment
+        id: coverage
+        uses: MishaKav/pytest-coverage-comment@v1
+        with:
+          pytest-coverage-path: lab_3/coverage.txt
+          junitxml-path: lab_3/junit.xml
+          coverage-path-prefix: lab_3/
+          title: Lab 3 coverage
+          hide-comment: ${{ github.event_name != 'pull_request' }} # outputs only outside pull requests
+
+  # Coverage badge: JSON for shields.io on the badges branch, so main gets no bot commits
+  badge:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Write the badge to the badges branch
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COVERAGE: ${{ needs.test.outputs.coverage }}
+          COLOR: ${{ needs.test.outputs.color }}
+        run: |
+          git init -q badges && cd badges
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          printf '{"schemaVersion":1,"label":"coverage","message":"%s","color":"%s"}\n' "$COVERAGE" "$COLOR" > lab_3.json
+          git add . && git commit -qm "Update coverage badge"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:badges
 
   build-and-push:
     needs: test
