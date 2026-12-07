@@ -1,5 +1,5 @@
 ---
-# Values can be overridden in host_vars/localhost.yml, which Git ignores (for example, a real git email).
+# Values can be overridden in host_vars/localhost.yml, which Git ignores.
 student_name: "Artem Nizhyvenko, IST-23-1"
 local_user: "{{ lookup('env', 'USER') }}"
 local_home: "{{ lookup('env', 'HOME') }}"
@@ -35,7 +35,7 @@ shell_aliases:
   - { name: update, command: "sudo apt update && sudo apt upgrade" }
 
 git_user_name: "Artem Nizhyvenko"
-git_user_email: "student@example.com"
+git_user_email: "artem.nizhyvenko@nure.ua"
 
 nginx_dev_port: 8080
 nginx_dev_root: /var/www/dev

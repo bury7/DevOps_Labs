@@ -1,0 +1,6 @@
+# run with the student's values from group_vars
+$ curl -s http://127.0.0.1:8080 | grep -E 'h1|Виконав'
+  <h1>ws-nizhyvenko налаштовано через Ansible</h1>
+  <p>Виконав: Artem Nizhyvenko, IST-23-1</p>
+$ hostnamectl | head -1
+ Static hostname: ws-nizhyvenko
