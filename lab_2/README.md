@@ -21,7 +21,7 @@ The playbook is written for Debian-based systems (Ubuntu, Debian, Kali Linux) an
 |---|---|
 | [ansible.cfg](ansible.cfg) | Project settings: local inventory, `sudo` for privilege escalation |
 | [inventory.ini](inventory.ini) | Group `local` with `localhost ansible_connection=local` |
-| [requirements.yml](requirements.yml) | Collections `community.general`, `community.crypto`, `ansible.posix` |
+| [requirements.yml](requirements.yml) | Collections `community.general` and `community.crypto` |
 | [group_vars/local.yml](group_vars/local.yml) | All variables: name, host name, time zone, locale, packages, aliases, git user, nginx port and root |
 | `host_vars/localhost.yml` | Optional private overrides, for example a real git email; ignored by Git through [.gitignore](.gitignore) |
 | [local.yml](local.yml) | The playbook |
