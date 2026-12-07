@@ -31,7 +31,7 @@ Every task is a separate script. The scripts start with `set -euo pipefail`, so 
 chmod +x lab_1/*.sh
 ```
 
-All scripts pass `shellcheck` without warnings. The outputs below are taken from [evidence/run-output.txt](evidence/run-output.txt), recorded in a clean Debian container.
+All scripts pass `shellcheck` without warnings. The outputs below are taken from [evidence/run-output.txt](evidence/run-output.txt), recorded on a Kali Linux virtual machine.
 
 ### Task 1. Disk space check
 
@@ -43,7 +43,14 @@ lab_1/check_disk_space.sh 20 / /dev/shm
 ```
 
 ```text
-OK: / has 61% free space (threshold 10%)
+WARNING: / has only 5% free space (threshold 10%)
+```
+
+The virtual machine really had only 5% free space on `/`, so the script printed the warning and exited with code `1`. With several mount points every one is checked:
+
+```text
+WARNING: / has only 5% free space (threshold 20%)
+OK: /dev/shm has 99% free space (threshold 20%)
 ```
 
 ### Task 2. Counting files
@@ -81,13 +88,21 @@ lab_1/system_info.sh
 ```
 
 ```text
-Hostname: lab1-demo
+Hostname: ws-nizhyvenko
 IP addresses (without loopback):
-  eth0         inet   172.17.0.2/16
-Kernel:   7.3.7-zen1-1-zen
-Uptime:   up 1 hour, 30 minutes (since 2026-12-07 07:43:12)
-User:     root
+  eth0         inet   10.0.2.15/24
+  eth0         inet6  fd17:625c:f037:2:79f0:8901:ac8e:ff29/64
+  eth0         inet6  fe80::facd:59f8:7805:5022/64
+  eth1         inet   192.168.56.4/24
+  eth1         inet6  fe80::2176:426:e772:49fd/64
+  docker0      inet   172.17.0.1/16
+  ...
+Kernel:   7.2.15+kali-amd64
+Uptime:   up 1 hour, 19 minutes (since 2026-12-07 10:01:00)
+User:     kali
 ```
+
+The full list of interfaces, including the Docker bridges, is in [run-output.txt](evidence/run-output.txt).
 
 ## Conclusions
 
