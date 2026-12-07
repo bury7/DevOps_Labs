@@ -26,14 +26,9 @@ The playbook is written for Debian-based systems (Ubuntu, Debian, Kali Linux) an
 | `host_vars/localhost.yml` | Optional private overrides, for example a real git email; ignored by Git through [.gitignore](.gitignore) |
 | [local.yml](local.yml) | The playbook |
 | [templates/](templates) | `bash_aliases.j2`, `ssh_config.j2`, `nginx_dev.conf.j2`, `index.html.j2` |
-| [evidence/](evidence) | Outputs for the report: `ansible --version`, `ansible-inventory --graph`, `PLAY RECAP` of both runs, the system state before and after, the start page |
+| [evidence/](evidence) | Outputs for the report: `ansible --version`, `ansible-inventory --graph`, `PLAY RECAP` of both runs, the system state before the run, the start page |
 
 The student's name, group and host name are set in `group_vars/local.yml`. Values that should not be published can be put in `host_vars/localhost.yml`: Ansible applies it on top of `group_vars`, and Git ignores it.
-
-```yaml
----
-git_user_email: "name@example.com"  # example of a private override
-```
 
 ## Progress
 
@@ -108,19 +103,14 @@ first run:  localhost : ok=33  changed=6   unreachable=0  failed=0
 second run: localhost : ok=33  changed=0   unreachable=0  failed=0
 ```
 
-The second run reports `changed=0`: the playbook is idempotent. The full outputs are in [evidence/](evidence): [ansible-version.txt](evidence/ansible-version.txt), [inventory-graph.txt](evidence/inventory-graph.txt) and [play-recap.txt](evidence/play-recap.txt). The state of the system is saved again after the run:
+The second run reports `changed=0`: the playbook is idempotent. The full outputs are in [evidence/](evidence): [ansible-version.txt](evidence/ansible-version.txt), [inventory-graph.txt](evidence/inventory-graph.txt) and [play-recap.txt](evidence/play-recap.txt). The state of the system before the run is in [before.txt](evidence/before.txt). The playbook changes it as follows:
 
-```bash
-{ hostnamectl; timedatectl; locale -a; grep 127.0.1.1 /etc/hosts; } > ~/after.txt
-diff ~/before.txt ~/after.txt
-```
-
-| | Before ([before.txt](evidence/before.txt)) | After ([after.txt](evidence/after.txt)) |
+| | Before ([before.txt](evidence/before.txt)) | Set by the playbook |
 |---|---|---|
-| Host name | `kali` | `ws-surname` (value of `workstation_hostname`) |
+| Host name | `kali` | `ws-nizhyvenko` (`workstation_hostname`) |
 | Time zone | `UTC (UTC, +0000)` | `Europe/Kyiv (EET, +0200)` |
 | Locales | `C`, `C.utf8`, `en_US.utf8`, `POSIX` | the same plus `uk_UA.utf8` |
-| `/etc/hosts` | `127.0.1.1 kali` | `127.0.1.1 ws-surname` |
+| `/etc/hosts` | `127.0.1.1 kali` | `127.0.1.1 ws-nizhyvenko` |
 
 http://127.0.0.1:8080 shows the page with the host name, the OS, the user and the student's name ([page.txt](evidence/page.txt)).
 
