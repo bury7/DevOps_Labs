@@ -1,5 +1,7 @@
 # Lab 1. Automation with bash
 
+Four bash scripts that automate routine Linux administration checks.
+
 ## Goal
 
 Learn to automate routine Linux administration tasks with bash scripts: checking disk space, working with files and directories, and collecting system information.
@@ -11,13 +13,28 @@ Learn to automate routine Linux administration tasks with bash scripts: checking
 3. Create a directory named after the current date (`YYYY-MM-DD`) in the current directory, or print `Directory exists: [dirname]` if it already exists.
 4. Print the host name, IP addresses with interface names, kernel version, uptime and current user.
 
+## Project structure
+
+| File | Task | Commands used |
+|---|---|---|
+| [check_disk_space.sh](check_disk_space.sh) | 1. Disk space check | `df` |
+| [count_files.sh](count_files.sh) | 2. Counting files | `find`, `wc` |
+| [make_date_dir.sh](make_date_dir.sh) | 3. Dated directory | `date`, `mkdir` |
+| [system_info.sh](system_info.sh) | 4. System diagnostics | `hostname`, `ip`, `grep`, `awk`, `uname`, `uptime`, `whoami` |
+
 ## Progress
 
-Every task is a separate script. The scripts are executable (`chmod +x lab_1/*.sh`) and are run from the repository root.
+Every task is a separate script. The scripts start with `set -euo pipefail`, so they stop on the first error, an unset variable or a failed command in a pipeline. They are made executable once and run from the repository root:
 
-### Task 1. Disk space check — [check_disk_space.sh](check_disk_space.sh)
+```bash
+chmod +x lab_1/*.sh
+```
 
-The script reads `df --output=size,avail,target`, computes the free space in percent and compares it with the threshold (10% by default). Other mount points can be passed after the threshold. The exit code is `0` when there is enough space, `1` when some filesystem is below the threshold and `2` for invalid arguments.
+All scripts pass `shellcheck` without warnings.
+
+### Task 1. Disk space check
+
+[check_disk_space.sh](check_disk_space.sh) reads `df --output=size,avail,target`, computes the free space in percent and compares it with the threshold (10% by default). Other mount points can be passed after the threshold, and virtual filesystems with zero size are skipped. The exit code is `0` when there is enough space, `1` when some filesystem is below the threshold and `2` for invalid arguments, so the script can be used in cron or CI.
 
 ```bash
 lab_1/check_disk_space.sh
@@ -25,12 +42,12 @@ lab_1/check_disk_space.sh 20 / /home
 ```
 
 ```text
-OK: / has 62% free space (threshold 10%)
+OK: / has 61% free space (threshold 10%)
 ```
 
-### Task 2. Counting files — [count_files.sh](count_files.sh)
+### Task 2. Counting files
 
-The script checks the arguments, then counts regular files with `find` in the directory and its subdirectories. The extension is accepted with or without the dot.
+[count_files.sh](count_files.sh) checks that it got exactly two arguments and that the first one is a directory, then counts regular files with `find` in the directory and its subdirectories. The extension is accepted with or without the dot, and file names with spaces or new lines are counted correctly.
 
 ```bash
 lab_1/count_files.sh lab_1 sh
@@ -40,9 +57,9 @@ lab_1/count_files.sh lab_1 sh
 Directory lab_1 has 4 files with extension .sh.
 ```
 
-### Task 3. Dated directory — [make_date_dir.sh](make_date_dir.sh)
+### Task 3. Dated directory
 
-The name is built with `date +%Y-%m-%d`. The script checks `[[ -d ... ]]` before `mkdir`.
+[make_date_dir.sh](make_date_dir.sh) builds the name with `date +%Y-%m-%d` and checks `[[ -d ... ]]` before `mkdir`.
 
 ```bash
 lab_1/make_date_dir.sh
@@ -54,9 +71,9 @@ Directory created: 2026-12-07
 Directory exists: 2026-12-07
 ```
 
-### Task 4. System diagnostics — [system_info.sh](system_info.sh)
+### Task 4. System diagnostics
 
-The script uses `hostname`, `ip -o address` filtered with `grep` and formatted with `awk`, `uname -r`, `uptime` and `whoami`.
+[system_info.sh](system_info.sh) uses `hostname`, `ip -o address` filtered with `grep` (without the loopback interface) and formatted with `awk`, `uname -r`, `uptime` and `whoami`.
 
 ```bash
 lab_1/system_info.sh
@@ -65,7 +82,7 @@ lab_1/system_info.sh
 ```text
 Hostname: my-laptop
 IP addresses (without loopback):
-  wlan0        inet   192.168.1.10/24
+  eth0         inet   192.168.1.10/24
 Kernel:   6.12.1-arch1-1
 Uptime:   up 1 hour, 54 minutes (since 2026-12-07 10:20:18)
 User:     student
@@ -73,4 +90,4 @@ User:     student
 
 ## Conclusions
 
-All four tasks are done. The scripts use `set -euo pipefail`, check their arguments and return meaningful exit codes, so they can be used in cron jobs and CI pipelines, not only by hand. The lab showed how standard Linux utilities (`df`, `find`, `date`, `ip`, `awk`) are combined in bash to automate everyday checks.
+All four tasks are done, each as a separate script. The scripts check their arguments, report errors to stderr and return meaningful exit codes, so they can be used in cron jobs and CI pipelines, not only by hand. The lab showed how standard Linux utilities (`df`, `find`, `date`, `ip`, `awk`) are combined in bash to automate everyday checks, and how `set -euo pipefail` and `shellcheck` make such scripts safer.

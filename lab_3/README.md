@@ -1,5 +1,7 @@
 # Lab 3. Continuous Integration with GitHub Actions
 
+A small Flask service with a CI pipeline that tests every change and publishes a Docker image to Docker Hub.
+
 ## Goal
 
 Learn to build a CI pipeline with GitHub Actions for a Python web project: run the tests on every push, build a Docker image and publish it on Docker Hub.
