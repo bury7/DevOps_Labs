@@ -71,6 +71,12 @@ docker run -p 5000:5000 bury7/devops-lab-3
 curl http://127.0.0.1:5000/info
 ```
 
+## Differences from the task
+
+- The task names a dependency file `requirements.txt`; test dependencies are kept separately in `requirements-dev.txt`, so they do not get into the image.
+- The workflow lives in the repository root (`.github/workflows/sample-ci.yml`), because GitHub reads workflows only from there, and runs only when `lab_3/` or the workflow changes.
+- Compared with the reference repository, the image runs gunicorn as a non-root user, a pull request only builds the image without pushing it, and the image gets two tags: `latest` and the commit SHA.
+
 ## Conclusions
 
 The pipeline tests every change and publishes a ready-to-run image only when the tests pass. Splitting the work into two jobs with `needs` stops a broken build before it reaches Docker Hub, secrets keep the credentials out of the code, and the dependency layer in the Dockerfile makes repeated builds fast. The container runs as a non-root user.

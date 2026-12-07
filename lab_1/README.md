@@ -104,6 +104,14 @@ User:     kali
 
 The full list of interfaces, including the Docker bridges, is in [run-output.txt](evidence/run-output.txt).
 
+## Differences from the task
+
+Everything the task asks for is done. Additions beyond it:
+
+- `check_disk_space.sh` takes an optional threshold and extra mount points (the task checks only `/` with 10%) and returns exit codes `0`, `1` and `2`.
+- `make_date_dir.sh` also prints `Directory created: ...` when it creates the directory (the task defines only the message for an existing one).
+- The outputs were recorded on a Kali Linux virtual machine, in [evidence/run-output.txt](evidence/run-output.txt).
+
 ## Conclusions
 
 All four tasks are done, each as a separate script. The scripts check their arguments, report errors to stderr and return meaningful exit codes, so they can be used in cron jobs and CI pipelines, not only by hand. The lab showed how standard Linux utilities (`df`, `find`, `date`, `ip`, `awk`) are combined in bash to automate everyday checks, and how `set -euo pipefail` and `shellcheck` make such scripts safer.

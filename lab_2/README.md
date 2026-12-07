@@ -119,6 +119,18 @@ diff ~/before.txt ~/after.txt
 
 http://127.0.0.1:8080 shows the page with the host name, the OS, the user and the student's name ([page.txt](evidence/page.txt)).
 
+## Differences from the task
+
+- The task targets Ubuntu; the playbook supports any Debian-based system and was run on Kali Linux.
+- The project lives in the `lab_2/` folder of this repository instead of a separate `ansible-local` repository.
+- The history has one commit per subtask (5.1, 5.2, 5.3, 5.4), but no separate `first local playbook` commit from the warm-up steps.
+- The task mentions subtasks 5.1–5.8 and the files `templates/backup-home.sh.j2`, `files/` and `roles/`, but only 5.1–5.4 are described in it, so only they are implemented.
+- 5.2 asks to enable and start the `unattended-upgrades` service. On a fresh Kali system the unit was not found right after installing the package, so the playbook also writes `/etc/apt/apt.conf.d/20auto-upgrades` and enables `apt-daily.timer` and `apt-daily-upgrade.timer`, and starts the service only when `service_facts` finds it. On the final run the service was found and started.
+- Services are managed with `ansible.builtin.systemd_service` instead of `ansible.builtin.service`, including the `Reload nginx` handler.
+- `base_packages` also contains `openssh-client`, `locales` and `tzdata`.
+- `before.txt` and `after.txt` contain `locale -a` and the `127.0.1.1` line from `/etc/hosts` instead of `sudo ufw status`: Kali has no `ufw`, and the playbook does not manage the firewall.
+- The start page is saved as text ([page.txt](evidence/page.txt)) instead of a screenshot.
+
 ## Conclusions
 
 The playbook turns a fresh Debian-based system into a configured developer workstation with one command. All four tasks are done with Ansible modules instead of shell commands, which makes every task idempotent: the repeated run changes nothing. Keeping the variables in `group_vars` separates the data from the logic, and handlers reload nginx only when its configuration actually changes. `ansible-lint` reports no issues with the `production` profile.
