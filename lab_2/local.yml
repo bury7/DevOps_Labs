@@ -9,7 +9,6 @@
       tags: always
 
   tasks:
-    # Package metadata must be fresh before anything is installed (also on a minimal system).
     - name: Refresh the apt cache
       become: true
       ansible.builtin.apt:

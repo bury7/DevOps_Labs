@@ -1,5 +1,5 @@
 ---
-# Replace the personal values with your own before running the playbook.
+# Placeholders: the real personal values go to host_vars/localhost.yml, which Git ignores.
 student_name: "Surname Name, Group"
 local_user: "{{ lookup('env', 'USER') }}"
 local_home: "{{ lookup('env', 'HOME') }}"
