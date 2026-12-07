@@ -1,0 +1,61 @@
+# Experiment 1: tag Course = "devops" added to default_tags in providers.tf
+$ terraform plan -out=tfplan -no-color | grep -E '^  # |"Course"|^Plan:'
+  # aws_instance.web will be updated in-place
+          + "Course"    = "devops"
+  # aws_internet_gateway.main will be updated in-place
+          + "Course"    = "devops"
+  # aws_key_pair.lab will be updated in-place
+          + "Course"    = "devops"
+  # aws_route_table.public will be updated in-place
+          + "Course"    = "devops"
+  # aws_security_group.web will be updated in-place
+          + "Course"    = "devops"
+  # aws_subnet.public will be updated in-place
+          + "Course"    = "devops"
+  # aws_vpc.main will be updated in-place
+          + "Course"    = "devops"
+  # aws_vpc_security_group_egress_rule.all will be updated in-place
+          + "Course"    = "devops"
+  # aws_vpc_security_group_ingress_rule.http will be updated in-place
+          + "Course"    = "devops"
+  # aws_vpc_security_group_ingress_rule.ssh will be updated in-place
+          + "Course"    = "devops"
+Plan: 0 to add, 10 to change, 0 to destroy.
+
+# Experiment 2: the <h1> heading changed in user_data.sh.tftpl
+$ terraform plan -out=tfplan -no-color | grep -E '^  # |forces replacement|^Plan:'
+  # aws_instance.web must be replaced
+      ~ user_data                            = <<-EOT # forces replacement
+Plan: 1 to add, 0 to change, 1 to destroy.
+$ [ "$OLD_IP" != "$(terraform output -raw public_ip)" ] && echo "IP changed"
+IP changed
+$ curl -s "$(terraform output -raw web_url)" | grep '<h1>'
+  <h1>Experiment 2: the server was recreated</h1>
+
+# Experiment 3: the HTTP rule commented out in security.tf
+$ terraform plan -out=tfplan -no-color | grep -E '^  # |^Plan:'
+  # aws_vpc_security_group_ingress_rule.http will be destroyed
+  # (because aws_vpc_security_group_ingress_rule.http is not in configuration)
+Plan: 0 to add, 0 to change, 1 to destroy.
+$ terraform apply -no-color tfplan | grep '^Apply complete'
+Apply complete! Resources: 0 added, 0 changed, 1 destroyed.
+$ curl -m 5 -sS -o /dev/null "$(terraform output -raw web_url)"
+curl: (28) Connection timed out after 5001 milliseconds
+
+# Experiment 3: the HTTP rule restored
+$ terraform plan -out=tfplan -no-color | grep -E '^  # |^Plan:'
+  # aws_vpc_security_group_ingress_rule.http will be created
+Plan: 1 to add, 0 to change, 0 to destroy.
+$ terraform apply -no-color tfplan | grep '^Apply complete'
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+$ curl -sI "$(terraform output -raw web_url)" | head -1
+HTTP/1.1 200 OK
+
+# Experiment 4: the Name tag changed to manual-change in the AWS console
+$ terraform plan -out=tfplan -no-color | grep -E '^  # |"Name"|^Plan:'
+  # aws_instance.web will be updated in-place
+          ~ "Name" = "manual-change" -> "tf-lab-<student_id>-web"
+          ~ "Name"      = "manual-change" -> "tf-lab-<student_id>-web"
+Plan: 0 to add, 1 to change, 0 to destroy.
+$ terraform apply -no-color tfplan | grep '^Apply complete'
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.

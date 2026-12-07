@@ -1,0 +1,7 @@
+# the account id and the user id are replaced with placeholders
+$ aws sts get-caller-identity
+{
+    "UserId": "<user_id>",
+    "Account": "<account_id>",
+    "Arn": "arn:aws:iam::<account_id>:user/tf-student"
+}

@@ -32,6 +32,7 @@ Free plan rules: only `t3.micro` with `standard` CPU credits, no NAT Gateway, El
 | [outputs.tf](outputs.tf) | `instance_id`, `public_ip`, `web_url`, `ssh_command` |
 | [.gitignore](.gitignore) | `.terraform/`, state files, plans, `terraform.tfvars`, `crash.log` |
 | [.terraform.lock.hcl](.terraform.lock.hcl) | Locked provider version |
+| [evidence/](evidence) | Terminal outputs of the run: version, authentication, plan, checks, experiments, destroy |
 
 ## Progress
 
@@ -147,6 +148,19 @@ aws ec2 describe-vpcs --region eu-north-1 --filters Name=tag:Project,Values=tf-l
 ```
 
 All three `describe` commands print nothing: no resources are left. After that the access key of `tf-student` is deleted in IAM, and Billing and Cost Management shows that the lab was covered by the Free plan credits.
+
+## Run outputs
+
+The outputs of the real run are saved in [evidence/](evidence). IP addresses, the account id and resource ids are left out with `grep` filters or replaced with placeholders.
+
+| File | Contents |
+|---|---|
+| [terraform-version.txt](evidence/terraform-version.txt) | `terraform version` |
+| [0-authentication.txt](evidence/0-authentication.txt) | `aws sts get-caller-identity` for `tf-student` |
+| [1-plan-apply.txt](evidence/1-plan-apply.txt) | The 11 resources of the first plan |
+| [2-web-server-checks.txt](evidence/2-web-server-checks.txt) | `curl -I`, `cloud-init`, `nginx -v` and `ss` on the server |
+| [3-experiments.txt](evidence/3-experiments.txt) | Plans and checks of the four experiments |
+| [4-destroy.txt](evidence/4-destroy.txt) | `terraform destroy`, empty state and empty `describe` results |
 
 ## Conclusions
 

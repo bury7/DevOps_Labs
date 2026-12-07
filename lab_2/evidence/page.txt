@@ -1,0 +1,11 @@
+$ curl http://127.0.0.1:8080
+<!DOCTYPE html>
+<html lang="uk">
+<head><meta charset="utf-8"><title>Робоча станція ws-surname</title></head>
+<body>
+  <h1>ws-surname налаштовано через Ansible</h1>
+  <p>ОС: Kali 2026.4</p>
+  <p>Користувач: kali</p>
+  <p>Виконав: Surname Name, Group</p>
+</body>
+</html>

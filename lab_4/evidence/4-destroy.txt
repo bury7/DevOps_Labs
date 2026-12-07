@@ -1,0 +1,12 @@
+$ terraform destroy -auto-approve -no-color | grep -E '^Plan:|^Destroy complete'
+Plan: 0 to add, 0 to change, 11 to destroy.
+Destroy complete! Resources: 11 destroyed.
+
+$ terraform state list
+
+$ aws ec2 describe-instances --region eu-north-1 --filters Name=tag:Project,Values=tf-lab Name=instance-state-name,Values=pending,running,stopping,stopped --query 'Reservations[].Instances[].InstanceId' --output text
+
+$ aws ec2 describe-volumes --region eu-north-1 --filters Name=tag:Project,Values=tf-lab --query 'Volumes[].VolumeId' --output text
+
+$ aws ec2 describe-vpcs --region eu-north-1 --filters Name=tag:Project,Values=tf-lab --query 'Vpcs[].VpcId' --output text
+

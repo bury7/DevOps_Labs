@@ -1,0 +1,13 @@
+$ terraform plan -out=tfplan -no-color | grep -E '^  # |^Plan:'
+  # aws_instance.web will be created
+  # aws_internet_gateway.main will be created
+  # aws_key_pair.lab will be created
+  # aws_route_table.public will be created
+  # aws_route_table_association.public will be created
+  # aws_security_group.web will be created
+  # aws_subnet.public will be created
+  # aws_vpc.main will be created
+  # aws_vpc_security_group_egress_rule.all will be created
+  # aws_vpc_security_group_ingress_rule.http will be created
+  # aws_vpc_security_group_ingress_rule.ssh will be created
+Plan: 11 to add, 0 to change, 0 to destroy.

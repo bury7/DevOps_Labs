@@ -1,0 +1,19 @@
+$ curl -sI "$(terraform output -raw web_url)"
+HTTP/1.1 200 OK
+Server: nginx/1.30.8
+Date: Mon, 07 Dec 2026 01:03:28 GMT
+Content-Type: text/html
+Content-Length: 317
+Last-Modified: Mon, 07 Dec 2026 01:00:58 GMT
+Connection: keep-alive
+ETag: "6b16054a-13d"
+Accept-Ranges: bytes
+
+$ ssh -i ~/.ssh/tf-lab ec2-user@"$(terraform output -raw public_ip)"
+[ec2-user@ip-10-0-1-243 ~]$ cloud-init status --wait
+status: done
+[ec2-user@ip-10-0-1-243 ~]$ nginx -v
+nginx version: nginx/1.30.8
+[ec2-user@ip-10-0-1-243 ~]$ sudo ss -tlnp | grep ':80'
+LISTEN 0      511          0.0.0.0:80        0.0.0.0:*    users:(("nginx",pid=4287,fd=8),("nginx",pid=4286,fd=8),("nginx",pid=4285,fd=8))
+LISTEN 0      511             [::]:80           [::]:*    users:(("nginx",pid=4287,fd=9),("nginx",pid=4286,fd=9),("nginx",pid=4285,fd=9))

@@ -26,7 +26,7 @@ The playbook is written for Debian-based systems (Ubuntu, Debian, Kali Linux) an
 | `host_vars/localhost.yml` | Personal values (name, host name, git user); ignored by Git through [.gitignore](.gitignore) |
 | [local.yml](local.yml) | The playbook |
 | [templates/](templates) | `bash_aliases.j2`, `ssh_config.j2`, `nginx_dev.conf.j2`, `index.html.j2` |
-| [evidence/](evidence) | Outputs for the report: `ansible --version`, `ansible-inventory --graph`, `PLAY RECAP` of both runs, the system state before and after |
+| [evidence/](evidence) | Outputs for the report: `ansible --version`, `ansible-inventory --graph`, `PLAY RECAP` of both runs, the system state before and after, the start page |
 
 `group_vars/local.yml` keeps placeholders for the personal values. The real ones are put in `host_vars/localhost.yml`, which Ansible applies on top of `group_vars` and Git ignores:
 
@@ -125,7 +125,7 @@ diff ~/before.txt ~/after.txt
 | Locales | `C`, `C.utf8`, `en_US.utf8`, `POSIX` | the same plus `uk_UA.utf8` |
 | `/etc/hosts` | `127.0.1.1 kali` | `127.0.1.1 ws-surname` |
 
-http://127.0.0.1:8080 shows the page with the host name, the OS and the student's name.
+http://127.0.0.1:8080 shows the page with the host name, the OS, the user and the student's name ([page.txt](evidence/page.txt), recorded with the placeholder values from `group_vars`).
 
 ## Conclusions
 
