@@ -1,5 +1,7 @@
 # DevOps Labs
 
+**Student:** Artem Nizhyvenko, group IST-23-1
+
 Laboratory works for the DevOps course: automation with bash, configuration management with Ansible, continuous integration with GitHub Actions and infrastructure as code with Terraform in AWS.
 
 | Lab | Topic | Tools | Result |

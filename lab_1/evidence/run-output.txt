@@ -1,0 +1,42 @@
+$ lab_1/check_disk_space.sh
+OK: / has 61% free space (threshold 10%)
+(exit code 0)
+
+$ lab_1/check_disk_space.sh 20 / /dev/shm
+OK: / has 61% free space (threshold 20%)
+OK: /dev/shm has 100% free space (threshold 20%)
+(exit code 0)
+
+$ lab_1/check_disk_space.sh abc
+Usage: lab_1/check_disk_space.sh [THRESHOLD_PERCENT] [MOUNT_POINT...]
+(exit code 2)
+
+$ lab_1/count_files.sh lab_1 sh
+Directory lab_1 has 4 files with extension .sh.
+(exit code 0)
+
+$ lab_1/count_files.sh lab_1 .md
+Directory lab_1 has 1 files with extension .md.
+(exit code 0)
+
+$ lab_1/count_files.sh missing sh
+Not a directory: missing
+(exit code 1)
+
+$ lab_1/make_date_dir.sh
+Directory created: 2026-12-07
+(exit code 0)
+
+$ lab_1/make_date_dir.sh
+Directory exists: 2026-12-07
+(exit code 0)
+
+$ lab_1/system_info.sh
+Hostname: lab1-demo
+IP addresses (without loopback):
+  eth0         inet   172.17.0.2/16
+Kernel:   7.3.7-zen1-1-zen
+Uptime:   up 1 hour, 30 minutes (since 2026-12-07 07:43:12)
+User:     root
+(exit code 0)
+

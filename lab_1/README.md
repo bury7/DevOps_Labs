@@ -21,6 +21,7 @@ Learn to automate routine Linux administration tasks with bash scripts: checking
 | [count_files.sh](count_files.sh) | 2. Counting files | `find`, `wc` |
 | [make_date_dir.sh](make_date_dir.sh) | 3. Dated directory | `date`, `mkdir` |
 | [system_info.sh](system_info.sh) | 4. System diagnostics | `hostname`, `ip`, `grep`, `awk`, `uname`, `uptime`, `whoami` |
+| [evidence/run-output.txt](evidence/run-output.txt) | Output of every script, including wrong arguments, with exit codes | — |
 
 ## Progress
 
@@ -30,7 +31,7 @@ Every task is a separate script. The scripts start with `set -euo pipefail`, so 
 chmod +x lab_1/*.sh
 ```
 
-All scripts pass `shellcheck` without warnings.
+All scripts pass `shellcheck` without warnings. The outputs below are taken from [evidence/run-output.txt](evidence/run-output.txt), recorded in a clean Debian container.
 
 ### Task 1. Disk space check
 
@@ -38,7 +39,7 @@ All scripts pass `shellcheck` without warnings.
 
 ```bash
 lab_1/check_disk_space.sh
-lab_1/check_disk_space.sh 20 / /home
+lab_1/check_disk_space.sh 20 / /dev/shm
 ```
 
 ```text
@@ -80,12 +81,12 @@ lab_1/system_info.sh
 ```
 
 ```text
-Hostname: my-laptop
+Hostname: lab1-demo
 IP addresses (without loopback):
-  eth0         inet   192.168.1.10/24
-Kernel:   6.12.1-arch1-1
-Uptime:   up 1 hour, 54 minutes (since 2026-12-07 10:20:18)
-User:     student
+  eth0         inet   172.17.0.2/16
+Kernel:   7.3.7-zen1-1-zen
+Uptime:   up 1 hour, 30 minutes (since 2026-12-07 07:43:12)
+User:     root
 ```
 
 ## Conclusions

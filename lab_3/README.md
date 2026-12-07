@@ -24,6 +24,7 @@ Learn to build a CI pipeline with GitHub Actions for a Python web project: run t
 | [requirements-dev.txt](requirements-dev.txt) | Plus pytest for the tests |
 | [Dockerfile](Dockerfile) | `python:3.12-slim`, dependencies layer before the code, gunicorn on port 5000, non-root user |
 | [.dockerignore](.dockerignore) | Keeps tests and caches out of the image |
+| [evidence/local-run.txt](evidence/local-run.txt) | Local check: `pytest`, `docker build`, `docker run`, answers of every endpoint, the user inside the container |
 | [../.github/workflows/sample-ci.yml](../.github/workflows/sample-ci.yml) | The CI pipeline (GitHub reads workflows only from the repository root) |
 
 ## Progress
