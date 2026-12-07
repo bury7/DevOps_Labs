@@ -1,0 +1,27 @@
+ Static hostname: kali
+       Icon name: computer-vm
+         Chassis: vm 💽
+      Machine ID: <hidden>
+         Boot ID: <hidden>
+  Virtualization: oracle
+Operating System: Kali GNU/Linux Rolling
+          Kernel: Linux 7.2.15+kali-amd64
+    Architecture: x86-64
+ Hardware Vendor: innotek GmbH
+  Hardware Model: VirtualBox
+Hardware Version: 1.2
+Firmware Version: VirtualBox
+   Firmware Date: Fri 2006-12-01
+    Firmware Age: 20y 6d
+               Local time: Mon 2026-12-07 08:56:25 UTC
+           Universal time: Mon 2026-12-07 08:56:25 UTC
+                 RTC time: Mon 2026-12-07 08:56:25
+                Time zone: UTC (UTC, +0000)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+C
+C.utf8
+en_US.utf8
+POSIX
+127.0.1.1	kali
