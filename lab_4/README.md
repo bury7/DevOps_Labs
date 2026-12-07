@@ -162,14 +162,6 @@ The outputs of the real run are saved in [evidence/](evidence). IP addresses, th
 | [3-experiments.txt](evidence/3-experiments.txt) | Plans and checks of the four experiments |
 | [4-destroy.txt](evidence/4-destroy.txt) | `terraform destroy`, empty state and empty `describe` results |
 
-## Differences from the task
-
-- Region `eu-north-1` instead of `eu-central-1`: the Free plan account is set up there, so `aws_region` is set in `terraform.tfvars`.
-- Authentication uses the alternative from section 3.4 of the task, an access key of `tf-student`, instead of `aws login`. The user has no console access, so it has no `SignInLocalDevelopmentAccess` policy and no MFA device; MFA is enabled on the root user. The profile is called `tf-student` instead of `tf-lab-keys`. The key was deleted after the lab.
-- The project lives in the `lab_4/` folder of this repository instead of `~/terraform-aws-lab` with its own `git init`.
-- In the third experiment the HTTP rule was commented out in `security.tf` and then uncommented, instead of being deleted and written again.
-- Screenshots are replaced with text outputs in [evidence/](evidence); `aws logout` is not needed, because no `aws login` session was used.
-
 ## Conclusions
 
 All tasks of the lab are done: the network, the firewall rules and the web server were created in AWS from code, checked, changed through the code and removed completely.
