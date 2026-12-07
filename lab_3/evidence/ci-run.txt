@@ -7,7 +7,8 @@ JOBS
 ✓ build-and-push in 30s (ID 146523941327)
 
 
-# pushed image (the Docker Hub user name is a secret, GitHub masks it as ***)
-docker.io/***/devops-lab-3:latest
-docker.io/***/devops-lab-3:46db7f2e0682808ee53b7c1ceb0a0125942d21fd
+# pushed image (GitHub masks the Docker Hub user name in the log as ***, it is bury7)
+docker.io/bury7/devops-lab-3:latest
+docker.io/bury7/devops-lab-3:46db7f2e0682808ee53b7c1ceb0a0125942d21fd
 https://github.com/bury7/DevOps_Labs/actions/runs/47788271681
+https://hub.docker.com/repository/docker/bury7/devops-lab-3

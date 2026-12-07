@@ -1,5 +1,7 @@
 # Lab 3. Continuous Integration with GitHub Actions
 
+[![Lab 3 CI](https://github.com/bury7/DevOps_Labs/actions/workflows/sample-ci.yml/badge.svg)](https://github.com/bury7/DevOps_Labs/actions/workflows/sample-ci.yml) [![Docker Hub](https://img.shields.io/badge/Docker%20Hub-bury7%2Fdevops--lab--3-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/repository/docker/bury7/devops-lab-3)
+
 A small Flask service with a CI pipeline that tests every change and publishes a Docker image to Docker Hub.
 
 ## Goal
@@ -60,12 +62,12 @@ A Docker Hub access token with Read & Write access is created in Account setting
 
 ### Task 4. CI run
 
-After `git push` the Actions tab shows the run: `test` and then `build-and-push` are green, and the image `devops-lab-3` with the tags `latest` and the commit SHA appears on Docker Hub. The run is saved in [ci-run.txt](evidence/ci-run.txt): [Actions run 47788271681](https://github.com/bury7/DevOps_Labs/actions/runs/47788271681).
+After `git push` the Actions tab shows the run: `test` and then `build-and-push` are green, and the image `devops-lab-3` with the tags `latest` and the commit SHA appears on Docker Hub. The image is published at [hub.docker.com/repository/docker/bury7/devops-lab-3](https://hub.docker.com/repository/docker/bury7/devops-lab-3). The run is saved in [ci-run.txt](evidence/ci-run.txt): [Actions run 47788271681](https://github.com/bury7/DevOps_Labs/actions/runs/47788271681).
 
 ### Task 5. Running the published image
 
 ```bash
-docker run -p 5000:5000 <DOCKERHUB_USERNAME>/devops-lab-3
+docker run -p 5000:5000 bury7/devops-lab-3
 curl http://127.0.0.1:5000/info
 ```
 
