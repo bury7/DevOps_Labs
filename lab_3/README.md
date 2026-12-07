@@ -24,6 +24,7 @@ Learn to build a CI pipeline with GitHub Actions for a Python web project: run t
 | [requirements-dev.txt](requirements-dev.txt) | Plus pytest for the tests |
 | [Dockerfile](Dockerfile) | `python:3.12-slim`, dependencies layer before the code, gunicorn on port 5000, non-root user |
 | [.dockerignore](.dockerignore) | Keeps tests and caches out of the image |
+| [evidence/ci-run.txt](evidence/ci-run.txt) | The successful GitHub Actions run and the pushed image tags |
 | [evidence/local-run.txt](evidence/local-run.txt) | Local check: `pytest`, `docker build`, `docker run`, answers of every endpoint, the user inside the container |
 | [../.github/workflows/sample-ci.yml](../.github/workflows/sample-ci.yml) | The CI pipeline (GitHub reads workflows only from the repository root) |
 
@@ -59,7 +60,7 @@ A Docker Hub access token with Read & Write access is created in Account setting
 
 ### Task 4. CI run
 
-After `git push` the Actions tab shows the run: `test` and then `build-and-push` are green, and the image `devops-lab-3` with the tags `latest` and the commit SHA appears on Docker Hub.
+After `git push` the Actions tab shows the run: `test` and then `build-and-push` are green, and the image `devops-lab-3` with the tags `latest` and the commit SHA appears on Docker Hub. The run is saved in [ci-run.txt](evidence/ci-run.txt): [Actions run 47788271681](https://github.com/bury7/DevOps_Labs/actions/runs/47788271681).
 
 ### Task 5. Running the published image
 

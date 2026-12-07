@@ -1,0 +1,13 @@
+$ gh run view 47788271681
+✓ main Lab 3 CI · 47788271681
+Triggered via push on 2026-12-07 09:16 UTC
+
+JOBS
+✓ test in 9s (ID 146523824558)
+✓ build-and-push in 30s (ID 146523941327)
+
+
+# pushed image (the Docker Hub user name is a secret, GitHub masks it as ***)
+docker.io/***/devops-lab-3:latest
+docker.io/***/devops-lab-3:46db7f2e0682808ee53b7c1ceb0a0125942d21fd
+https://github.com/bury7/DevOps_Labs/actions/runs/47788271681
