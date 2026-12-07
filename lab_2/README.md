@@ -122,7 +122,7 @@ diff ~/before.txt ~/after.txt
 | Locales | `C`, `C.utf8`, `en_US.utf8`, `POSIX` | the same plus `uk_UA.utf8` |
 | `/etc/hosts` | `127.0.1.1 kali` | `127.0.1.1 ws-surname` |
 
-http://127.0.0.1:8080 shows the page with the host name, the OS, the user and the student's name ([page.txt](evidence/page.txt) was recorded with placeholder values; [page-with-name.txt](evidence/page-with-name.txt) shows the run with the student's name and host name).
+http://127.0.0.1:8080 shows the page with the host name, the OS, the user and the student's name ([page.txt](evidence/page.txt)).
 
 ## Conclusions
 

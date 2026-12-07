@@ -5,11 +5,11 @@ on:
     branches: ["main"]
     paths:
       - "lab_3/**"
-      - ".github/workflows/ci.yaml"
+      - ".github/workflows/sample-ci.yml"
   pull_request:
     paths:
       - "lab_3/**"
-      - ".github/workflows/ci.yaml"
+      - ".github/workflows/sample-ci.yml"
   workflow_dispatch:
 
 defaults:

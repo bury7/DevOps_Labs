@@ -1,11 +1,5 @@
-$ curl http://127.0.0.1:8080
-<!DOCTYPE html>
-<html lang="uk">
-<head><meta charset="utf-8"><title>Робоча станція ws-surname</title></head>
-<body>
-  <h1>ws-surname налаштовано через Ansible</h1>
-  <p>ОС: Kali 2026.4</p>
-  <p>Користувач: kali</p>
-  <p>Виконав: Surname Name, Group</p>
-</body>
-</html>
+$ curl -s http://127.0.0.1:8080 | grep -E 'h1|Виконав'
+  <h1>ws-nizhyvenko налаштовано через Ansible</h1>
+  <p>Виконав: Artem Nizhyvenko, IST-23-1</p>
+$ hostnamectl | head -1
+ Static hostname: ws-nizhyvenko
