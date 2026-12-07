@@ -1,0 +1,5 @@
+$ ansible-inventory --graph
+@all:
+  |--@ungrouped:
+  |--@local:
+  |  |--localhost

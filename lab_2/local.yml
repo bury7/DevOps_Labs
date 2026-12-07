@@ -73,12 +73,40 @@
         state: absent
       tags: [packages]
 
-    - name: Enable and start unattended-upgrades
+    - name: Turn on automatic updates with unattended-upgrades
       become: true
-      ansible.builtin.service:
+      ansible.builtin.copy:
+        dest: /etc/apt/apt.conf.d/20auto-upgrades
+        content: |
+          APT::Periodic::Update-Package-Lists "1";
+          APT::Periodic::Unattended-Upgrade "1";
+        owner: root
+        group: root
+        mode: "0644"
+      tags: [packages]
+
+    # apt runs unattended-upgrade from these timers
+    - name: Enable the apt timers
+      become: true
+      ansible.builtin.systemd_service:
+        name: "{{ item }}"
+        state: started
+        enabled: true
+      loop: [apt-daily.timer, apt-daily-upgrade.timer]
+      tags: [packages, services]
+
+    - name: Collect the list of services
+      ansible.builtin.service_facts:
+      tags: [packages, services]
+
+    # skip instead of failing where the unit is not shipped
+    - name: Enable and start the unattended-upgrades service
+      become: true
+      ansible.builtin.systemd_service:
         name: unattended-upgrades
         state: started
         enabled: true
+      when: "'unattended-upgrades.service' in ansible_facts.services"
       tags: [packages, services]
 
     # Shell and git
@@ -199,10 +227,11 @@
 
     - name: Enable and start nginx
       become: true
-      ansible.builtin.service:
+      ansible.builtin.systemd_service:
         name: nginx
         state: started
         enabled: true
+        daemon_reload: true
       tags: [nginx]
 
     - name: Apply pending nginx changes now
@@ -229,6 +258,6 @@
   handlers:
     - name: Reload nginx
       become: true
-      ansible.builtin.service:
+      ansible.builtin.systemd_service:
         name: nginx
         state: reloaded

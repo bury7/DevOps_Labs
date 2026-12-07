@@ -1,0 +1,7 @@
+$ ansible-playbook local.yml -K    # first run
+PLAY RECAP *********************************************************************
+localhost                  : ok=33   changed=6    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+$ ansible-playbook local.yml -K    # second run
+PLAY RECAP *********************************************************************
+localhost                  : ok=33   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0

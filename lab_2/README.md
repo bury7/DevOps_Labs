@@ -1,5 +1,7 @@
 # Lab 2. Configuring a local Linux system with Ansible
 
+An Ansible playbook that brings a fresh Debian-based system to a configured developer workstation with one command.
+
 ## Goal
 
 Learn to describe the state of a Linux workstation as code with Ansible, so that after a reinstall one command, `ansible-playbook local.yml -K`, brings the system back to the required state. Ansible manages the same machine it runs on (`ansible_connection=local`), without SSH.
@@ -21,10 +23,20 @@ The playbook is written for Debian-based systems (Ubuntu, Debian, Kali Linux) an
 | [inventory.ini](inventory.ini) | Group `local` with `localhost ansible_connection=local` |
 | [requirements.yml](requirements.yml) | Collections `community.general`, `community.crypto`, `ansible.posix` |
 | [group_vars/local.yml](group_vars/local.yml) | All variables: name, host name, time zone, locale, packages, aliases, git user, nginx port and root |
+| `host_vars/localhost.yml` | Personal values (name, host name, git user); ignored by Git through [.gitignore](.gitignore) |
 | [local.yml](local.yml) | The playbook |
 | [templates/](templates) | `bash_aliases.j2`, `ssh_config.j2`, `nginx_dev.conf.j2`, `index.html.j2` |
+| [evidence/](evidence) | Outputs for the report: `ansible --version`, `ansible-inventory --graph`, `PLAY RECAP` of both runs |
 
-Before running, replace the personal values in `group_vars/local.yml` (`student_name`, `workstation_hostname`, `git_user_name`, `git_user_email`) with your own.
+`group_vars/local.yml` keeps placeholders for the personal values. The real ones are put in `host_vars/localhost.yml`, which Ansible applies on top of `group_vars` and Git ignores:
+
+```yaml
+---
+student_name: "Surname Name, Group"
+workstation_hostname: ws-surname
+git_user_name: "Name Surname"
+git_user_email: "student@example.com"
+```
 
 ## Progress
 
@@ -41,7 +53,7 @@ ansible local -m ansible.builtin.ping
 The state of the system before the playbook is saved for comparison:
 
 ```bash
-{ hostnamectl; timedatectl; sudo ufw status; } > ~/before.txt
+{ hostnamectl; timedatectl; locale -a; grep 127.0.1.1 /etc/hosts; } > ~/before.txt
 ```
 
 The play runs as the normal user; `become: true` is set only on tasks that change the system, so files in the home directory belong to the user and not to root. The sudo password is asked once with `-K`.
@@ -58,9 +70,9 @@ Check: `hostnamectl`, `timedatectl`, `locale -a`.
 
 - `apt: upgrade=safe` upgrades the system.
 - One `apt` task installs `base_packages` and another removes `removed_packages` (`telnet`, `ftp`), each without a loop.
-- The `unattended-upgrades` service is enabled and started.
+- Automatic updates are turned on: `/etc/apt/apt.conf.d/20auto-upgrades` enables the daily package list update and `unattended-upgrade`, the `apt-daily.timer` and `apt-daily-upgrade.timer` timers that run them are enabled, and the `unattended-upgrades` service is enabled and started. `service_facts` checks first that the distribution ships this unit, so the playbook does not fail where it is missing.
 
-Check: `apt list --installed | grep htop`, `systemctl status unattended-upgrades`.
+Check: `apt list --installed | grep htop`, `systemctl list-timers 'apt-daily*'`.
 
 The shell aliases from `shell_aliases` are deployed to `~/.bash_aliases` (on Kali, where zsh is the default shell, they are also loaded from `~/.zshrc`), the directories from `dev_dirs` are created, and the git user name and email are set.
 
@@ -95,11 +107,11 @@ ansible-playbook local.yml -K                  # second run
 Results of the test run on Kali Linux:
 
 ```text
-first run:  localhost : ok=31  changed=23  unreachable=0  failed=0
-second run: localhost : ok=30  changed=0   unreachable=0  failed=0
+first run:  localhost : ok=33  changed=6   unreachable=0  failed=0
+second run: localhost : ok=33  changed=0   unreachable=0  failed=0
 ```
 
-The second run reports `changed=0`: the playbook is idempotent. After the run, `{ hostnamectl; timedatectl; sudo ufw status; } > ~/after.txt` shows the new host name, the `Europe/Kyiv` time zone and the `127.0.1.1` entry, and http://127.0.0.1:8080 shows the page with the host name, OS and the student's name.
+The second run reports `changed=0`: the playbook is idempotent. The full outputs are in [evidence/](evidence): [ansible-version.txt](evidence/ansible-version.txt), [inventory-graph.txt](evidence/inventory-graph.txt) and [play-recap.txt](evidence/play-recap.txt). After the run, `{ hostnamectl; timedatectl; locale -a; grep 127.0.1.1 /etc/hosts; } > ~/after.txt` shows the new host name, the `Europe/Kyiv` time zone and the `127.0.1.1` entry, and http://127.0.0.1:8080 shows the page with the host name, OS and the student's name.
 
 ## Conclusions
 
